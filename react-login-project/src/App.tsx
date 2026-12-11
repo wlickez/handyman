@@ -1,13 +1,16 @@
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
-import Login from "./Pages/Login";
+import Login from "./Pages/Login/Login";
 import Home from "./Pages/Home";
 import Services from "./Pages/Services";
 import Layout from "./Components/Layout";
 import PrivateRoute from "./Routes/PrivateRoute";
 import Categories from "./Pages/Categories/Categories";
-import Signup from "./Pages/Signup";
+import Signup from "./Pages/Login/Signup";
+import RecoverPassword from "./Pages/Login/Recover-Password";
 import NewRecordForm from "./Pages/NewRecordForm";
 import CategoriesEdit from "./Pages/Categories/CategoriesEdit";
+import RestablecerContrasena from "./Pages/Login/RestablecerConstrasena";
+import CreateUserDocument from "./Pages/Documents/CreateUserDocument";
 
 function RootRoute() {
   return sessionStorage.getItem("token")
@@ -21,6 +24,8 @@ export default function App() {
       <Routes>
         <Route path="/" element={<RootRoute />} />
         <Route path="/signup" element={<Signup />} />
+        <Route path="/recover-password" element={<RecoverPassword/>}></Route>
+        <Route path="/reset-password" element={<RestablecerContrasena/>}></Route>
         <Route
           element={
             <PrivateRoute>
@@ -39,6 +44,8 @@ export default function App() {
           <Route path="/services/edit/:id" element={<NewRecordForm page="services" />} />
 
           <Route path="/providers/new" element={<NewRecordForm page="providers" />} />
+
+          <Route path="/documents/new" element={<CreateUserDocument />} />
         </Route>
       </Routes>
     </BrowserRouter>

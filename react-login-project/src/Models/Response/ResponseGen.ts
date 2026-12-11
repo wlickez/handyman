@@ -1,11 +1,11 @@
 import UsuarioDTO from "../UsuarioDTO";
 
-export class Response {
+export class ResponseGen {
     exito: boolean;
     mensaje: string;
-    datos: UsuarioDTO;
+    datos: any[];
 
-    constructor(exito: boolean, mensaje: string, datos: UsuarioDTO)
+    constructor(exito: boolean, mensaje: string, datos: any[])
     {
         this.exito = exito;
         this.mensaje = mensaje;

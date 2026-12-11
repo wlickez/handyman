@@ -1,9 +1,8 @@
 import { useState, type FormEvent } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { Alert, Container, Row, Col, Card, Form, Button } from "react-bootstrap";
-import apiService from "../Services/ApiFetchService";
-import { Response } from "../Models/Response/Response";
-import DepartamentoDTO from "../Models/DepartamentoDTO";
+import apiService from "../../Services/ApiFetchService";
+import { ResponseDTO } from "../../Models/Response/ResponseDTO";
 
 export default function Login() {
   const [usuario, setUsuario] = useState("");
@@ -12,18 +11,20 @@ export default function Login() {
   const signupSuccess = (location.state as { signupSuccess?: boolean } | null)?.signupSuccess;
   const navigate = useNavigate();
 
+ 
+
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
 
-    apiService.post<Response>("auth/login", { correo: usuario, contrasena: password })
+    apiService.post<ResponseDTO>("auth/login", { correo: usuario, contrasena: password })
       .then(data => {
         if (data.exito) {
           console.log(data);
           sessionStorage.setItem("token", JSON.stringify(data.datos));
-
+          sessionStorage.setItem("nombreUsuario", data.datos.nombres + " " + data.datos.apellidos);
 
           //consultando departamentos y colocandolos en la session storga
-          const responseDeptos = apiService.get<Response>("departamentos")
+          const responseDeptos = apiService.get<ResponseDTO>("departamentos")
             .then(data => {
               if (data.exito) {
                 sessionStorage.setItem("departamentos", JSON.stringify(data.datos));
@@ -73,6 +74,9 @@ export default function Login() {
                 </Button>
                 <p className="mt-3 mb-0 text-center">
                   ¿No tienes una cuenta? <Link to="/signup">Regístrate</Link>
+                </p>
+                <p className="mt-3 mb-0 text-center">
+                  <Link to="/recover-password">Recuperar contraseña</Link>
                 </p>
               </Form>
             </Card.Body>

@@ -22,9 +22,15 @@ export default function NavbarComponent() {
           </Nav.Link>
         </Nav>
         
-        <Nav className="me-auto">
+        <Nav className="me-autod-flex align-items-center gap-3">
           <Nav.Link as={Link} to="/documents/new">
             Documentos
+          </Nav.Link>
+        </Nav>
+
+        <Nav className="me-auto">
+          <Nav.Link as={Link} to="/usuarios">
+            Usuarios
           </Nav.Link>
         </Nav>
           

@@ -11,6 +11,7 @@ import NewRecordForm from "./Pages/NewRecordForm";
 import CategoriesEdit from "./Pages/Categories/CategoriesEdit";
 import RestablecerContrasena from "./Pages/Login/RestablecerConstrasena";
 import CreateUserDocument from "./Pages/Documents/CreateUserDocument";
+import UsersMain from "./Pages/Users/UsersMain";
 
 function RootRoute() {
   return sessionStorage.getItem("token")
@@ -45,7 +46,9 @@ export default function App() {
 
           <Route path="/providers/new" element={<NewRecordForm page="providers" />} />
 
-          <Route path="/documents/new" element={<CreateUserDocument />} />
+          <Route path="/documents/new/:id" element={<CreateUserDocument />} />
+
+          <Route path="/usuarios" element={<UsersMain />} />
         </Route>
       </Routes>
     </BrowserRouter>

@@ -1,8 +1,9 @@
+import { UUID } from "crypto";
 import { Button } from "react-bootstrap";
 import { useNavigate } from "react-router-dom";
 
 interface OperationButtonsProps {
-    id: number,
+    id: number | UUID | string;
     page: string,
     option: string
 }
@@ -10,7 +11,7 @@ interface OperationButtonsProps {
 const OperationButtons = ({ id, page, option }: OperationButtonsProps) => {
     const navigate = useNavigate();
 
-     var color = "";
+    var color = "";
     switch (option) {
         case "Guardar":
             color = "primary"
@@ -21,13 +22,17 @@ const OperationButtons = ({ id, page, option }: OperationButtonsProps) => {
         case "Crear":
             color = "success";
             break;
+        case "CrearDocumento":
+            color = "info";
+            break;
         default:
+            color = "primary";
             break;
     }
 
     var valor = "";
 
-    if (option === "Crear" || option === "crear"){
+    if (option === "Crear" || option === "crear") {
         option = "new"
         valor = "Nuevo";
     }
@@ -35,11 +40,17 @@ const OperationButtons = ({ id, page, option }: OperationButtonsProps) => {
         option = `edit/${id}`;
         valor = "Editar";
     }
+
+    if (option === "new" || option === "new") {
+        option = `new/${id}`;
+        valor = "Crear Documento";
+    }
+
     const handleClick = () => {
         navigate("/" + page + "/" + option);
     }
 
-   
+
 
     return (
         <Button variant={color} onClick={handleClick}>

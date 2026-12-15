@@ -4,7 +4,7 @@ import { Button, Form, InputGroup } from "react-bootstrap";
 
 type TextAreaInputProps = {
   placeholder: string;
-  onChange: (value: string) => void;
+  onChange?: (value: string) => void;
 };
 const TextAreaInput = ({ placeholder, onChange }: TextAreaInputProps) => {
     const [text, setText] = useState("");

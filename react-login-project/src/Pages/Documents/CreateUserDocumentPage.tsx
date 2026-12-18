@@ -1,13 +1,13 @@
 import { FormEvent, useEffect, useState } from "react";
 import { Button, Col, Form, Row } from "react-bootstrap";
 import apiService from "../../Services/ApiFetchService";
-import { TipoDocumentoDTO } from "../../Models/TipoDocumentoDTO";
 import { ResponseGen } from "../../Models/Response/ResponseGen";
 import { useNavigate, useParams } from "react-router-dom";
 import { CrearUsuarioDocumentoDto } from "../../Models/Response/CrearUsuarioDocumentoDTO";
 import Popup from "../../Components/Popup";
+import TipoDocumentoDTO from "../../Models/TipoDocumentoDTO";
 
-export default function CreateUserDocument() {
+export default function CreateUserDocumentPage() {
     const [fk_tipo_documento, setTipoDocumento] = useState("");
     const [fk_usuario, setUsuario] = useState("");
     const [numero_documento, setNumeroDocumento] = useState("");
@@ -30,7 +30,7 @@ export default function CreateUserDocument() {
         apiService.get<ResponseGen>("tipos-documento")
             .then(data => {
                 if (data.exito) {
-                    setTiposDocumentos(data.datos.map((tipo: any) => new TipoDocumentoDTO(tipo.idTipoDocumento, tipo.nombre)));
+                    setTiposDocumentos(data.datos.map((tipo: any) => new TipoDocumentoDTO(tipo.idTipoDocumento, tipo.nombre, "", false, null, "", "")));
                 }
             })
             .catch(error => {
@@ -61,11 +61,11 @@ export default function CreateUserDocument() {
     return (
         <>
             <Popup
-                            show={popupOpen}
-                            title="Correcto"
-                            message={popupMessage}
-                            onClose={handlePopupClose}
-                        />
+                show={popupOpen}
+                title="Correcto"
+                message={popupMessage}
+                onClose={handlePopupClose}
+            />
             <h2 className="text-center">Crear Documento de Usuario</h2>
             <Row>
                 <Col></Col>
@@ -81,8 +81,8 @@ export default function CreateUserDocument() {
                             >
                                 <option value="">Seleccionar tipo</option>
                                 {tiposDocumentos.map((tipo) => (
-                                    <option key={tipo.idTipoDocumento}
-                                        value={tipo.idTipoDocumento}>{tipo.nombre}</option>
+                                    <option key={tipo.id_tipo_documento}
+                                        value={tipo.id_tipo_documento}>{tipo.nombre}</option>
                                 ))}
                             </Form.Select>
 

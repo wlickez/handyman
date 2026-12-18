@@ -7,26 +7,28 @@ interface ButtonProps {
     page: string,
     text: string,
     navigation: string,
-    color: string
+    color: string,
+    onClick?: (() => void) | null;
 }
 
-const ButtonComponent = ({id, page, text, navigation, color} : ButtonProps) => {
+const ButtonComponent = ({ id, page, text, navigation, color, onClick = null }: ButtonProps) => {
     const navigate = useNavigate();
 
     var complement = "/" + page + "/" + navigation;
 
-    if (id){
+    if (id) {
         complement = complement + "/" + id;
     }
 
     const handleClick = () => {
         navigate(complement);
+        onClick?.();
     }
 
     return (
-        <Button 
-        variant={color} 
-        onClick={handleClick}>
+        <Button
+            variant={color}
+            onClick={handleClick}>
             {text}
         </Button>
     );

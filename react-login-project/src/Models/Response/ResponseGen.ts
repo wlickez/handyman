@@ -1,14 +1,20 @@
 import UsuarioDTO from "../UsuarioDTO";
 
 export class ResponseGen {
-    exito: boolean;
-    mensaje: string;
-    datos: any[];
+  exito: boolean;
+  mensaje: string;
+  datos: any[] | any;
+  pages: number;
 
-    constructor(exito: boolean, mensaje: string, datos: any[])
-    {
-        this.exito = exito;
-        this.mensaje = mensaje;
-        this.datos= datos;
-    }
+  constructor(
+    exito: boolean,
+    mensaje: string,
+    datos: any[] | any,
+    pages: number,
+  ) {
+    this.exito = exito;
+    this.mensaje = mensaje;
+    this.datos = datos;
+    this.pages = pages;
+  }
 }

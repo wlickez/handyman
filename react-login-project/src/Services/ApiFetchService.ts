@@ -17,19 +17,22 @@ class ApiFetchService {
     return (await response.json()) as T;
   }
 
-  async post<T = unknown>(complemento: string, body: unknown): Promise<T> { 
+  async post<T = unknown>(complemento: string, body: unknown): Promise<T> {
     const response = await fetch(`${this.baseUrl}${complemento}`, {
       method: "POST",
       headers: this.getHeaders(),
-      body: JSON.stringify(body)
+      body: JSON.stringify(body),
     });
 
     const data = await response.json();
 
-    return (data) as T;
+    return data as T;
   }
 
-  async put<T = unknown>(complemento: string, body: unknown): Promise<T> {
+  async put<T = unknown>(
+    complemento: string,
+    body: unknown | any | null,
+  ): Promise<T> {
     const response = await fetch(`${this.baseUrl}${complemento}`, {
       method: "PUT",
       headers: this.getHeaders(),

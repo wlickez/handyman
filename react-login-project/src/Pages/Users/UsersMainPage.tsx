@@ -12,6 +12,7 @@ export default function UsersMainPage() {
     const [items, setItems] = useState<UsuarioDTO[]>([]);
     const [search, setSearchTerm] = useState("");
     const [currentPage, setCurrentPage] = useState(1);
+    const [pageSize, setPageSize] = useState(10);
     const [totalPages, setTotalPages] = useState(1);
     const [totalItems, setTotalItems] = useState(0);
     const [loading, setLoading] = useState(false);
@@ -27,7 +28,7 @@ export default function UsersMainPage() {
         setSearchTerm(e);
     };
 
-    const loadUsers = (page: number, searchTerm: string = search) => {
+    const loadUsers = (page: number, searchTerm: string = search, pageSizeValue: number = pageSize) => {
         setLoading(true);
 
         if (!search) {
@@ -38,7 +39,7 @@ export default function UsersMainPage() {
         const query = new URLSearchParams({
             search: searchTerm.trim(),
             page: String(page),
-            pageSize: "1",
+            pageSize: String(pageSizeValue),
         });
 
         apiService.get<ResponseGen>(`usuarios?${query.toString()}`)
@@ -98,6 +99,11 @@ export default function UsersMainPage() {
         if (page !== currentPage && page >= 1 && page <= totalPages) {
             loadUsers(page);
         }
+    };
+
+    const handlePageSizeChange = (newPageSize: number) => {
+        setPageSize(newPageSize);
+        loadUsers(1, search, newPageSize);
     };
 
     const getVisiblePages = () => {
@@ -222,33 +228,46 @@ export default function UsersMainPage() {
                     <small className="text-muted mb-2 mb-md-0">
                         Página {currentPage} de {totalPages} - {totalItems} usuarios
                     </small>
-                    <Pagination className="mb-0">
-                        <Pagination.First
-                            disabled={currentPage === 1}
-                            onClick={() => handlePageChange(1)}
-                        />
-                        <Pagination.Prev
-                            disabled={currentPage === 1}
-                            onClick={() => handlePageChange(currentPage - 1)}
-                        />
-                        {getVisiblePages().map(page => (
-                            <Pagination.Item
-                                key={page}
-                                active={page === currentPage}
-                                onClick={() => handlePageChange(page)}
-                            >
-                                {page}
-                            </Pagination.Item>
-                        ))}
-                        <Pagination.Next
-                            disabled={currentPage === totalPages}
-                            onClick={() => handlePageChange(currentPage + 1)}
-                        />
-                        <Pagination.Last
-                            disabled={currentPage === totalPages}
-                            onClick={() => handlePageChange(totalPages)}
-                        />
-                    </Pagination>
+                    <div className="d-flex align-items-center gap-2">
+                        <Form.Select
+                            aria-label="Tamaño de página"
+                            size="sm"
+                            style={{ width: "76px" }}
+                            value={pageSize}
+                            onChange={(e) => handlePageSizeChange(Number(e.target.value))}
+                        >
+                            <option value={10}>10</option>
+                            <option value={25}>25</option>
+                            <option value={50}>50</option>
+                        </Form.Select>
+                        <Pagination className="mb-0">
+                            <Pagination.First
+                                disabled={currentPage === 1}
+                                onClick={() => handlePageChange(1)}
+                            />
+                            <Pagination.Prev
+                                disabled={currentPage === 1}
+                                onClick={() => handlePageChange(currentPage - 1)}
+                            />
+                            {getVisiblePages().map(page => (
+                                <Pagination.Item
+                                    key={page}
+                                    active={page === currentPage}
+                                    onClick={() => handlePageChange(page)}
+                                >
+                                    {page}
+                                </Pagination.Item>
+                            ))}
+                            <Pagination.Next
+                                disabled={currentPage === totalPages}
+                                onClick={() => handlePageChange(currentPage + 1)}
+                            />
+                            <Pagination.Last
+                                disabled={currentPage === totalPages}
+                                onClick={() => handlePageChange(totalPages)}
+                            />
+                        </Pagination>
+                    </div>
                 </div>
             )}
         </div>

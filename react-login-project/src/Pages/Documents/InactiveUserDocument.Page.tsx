@@ -3,6 +3,7 @@ import { Button, Col, Container, Form, Row } from "react-bootstrap";
 import { useNavigate, useParams } from "react-router-dom";
 import apiService from "../../Services/ApiFetchService";
 import { ResponseGen } from "../../Models/Response/ResponseGen";
+import ButtonComponent from "../../Components/ButtonComponent";
 
 export default function InactiveUserDocumentPage() {
 
@@ -40,14 +41,15 @@ export default function InactiveUserDocumentPage() {
             <Row>
                 <Col></Col>
                 <Col>
-                    <Form onSubmit={handleSubmit}>
-                        <Form.Control id={id} name={id} value={id} hidden>
-
-                        </Form.Control>
-
-                        <Form.Control></Form.Control>
-                        <Button type="submit" className="w-100">Inactivar</Button>
-                    </Form>
+                    <ButtonComponent
+                        color="primary"
+                        page="usuarios"
+                        text="Habilitar/Deshabilitar"
+                        id={id ?? ""}
+                        navigation="details"
+                        key={id ?? ""}
+                        onClick={null}
+                    />
                 </Col>
                 <Col></Col>
             </Row>

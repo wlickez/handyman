@@ -6,11 +6,14 @@ import apiService from "../../Services/ApiFetchService";
 import { ResponseGen } from "../../Models/Response/ResponseGen";
 import { Form, Col, Row, Table } from "react-bootstrap";
 import ButtonComponent from "../../Components/ButtonComponent";
+import UsuarioDocumentoDTO from "../../Models/UsuarioDocumentoDTO";
 
 export default function UserDetailPage() {
     const [popupOpen, setPopupOpen] = useState(false);
     const [popupMessage, setPopupMessage] = useState("");
     const [usuario, setUsuario] = useState<UsuarioDTO | null>(null);
+    const [documentosExitosos, setDocumentosExitosos] = useState<Record<string, boolean>>({})
+    const [documentos, setDocumentos] = useState<UsuarioDocumentoDTO[] | null>(null);
 
     const { id } = useParams<{ id: string }>();
 
@@ -19,6 +22,47 @@ export default function UserDetailPage() {
     const handlePopupClose = () => {
         setPopupOpen(false);
     };
+
+    const enable = (idUsuarioDocumento: string) => {
+        try {
+            apiService
+                .get<ResponseGen>("usuarios-documentos/inactivar?idUsuarioDocumento=" + encodeURIComponent(idUsuarioDocumento ?? ""))
+                .then(data => {
+                    if (data.exito) {
+                        setDocumentosExitosos(actuales => ({ ...actuales, [idUsuarioDocumento]: true }));
+                        documentoPorUsuario(String(id));
+                        setPopupMessage(data.mensaje);
+                        setPopupOpen(true);
+                    }
+                })
+                .catch(error => {
+                    setPopupMessage(error);
+                    setPopupOpen(true);
+                })
+
+        } catch (error) {
+
+        }
+    }
+
+    const documentoPorUsuario = (idUsuario: string) => {
+        try {
+            apiService
+                .get<ResponseGen>("usuarios-documentos?idUsuario=" + idUsuario)
+                .then(data => {
+                    console.log(data);
+                    if (data.exito) {
+                        setDocumentos(data.datos as UsuarioDocumentoDTO[])
+                    }
+                })
+                .catch(error => {
+                    setPopupMessage(error);
+                    setPopupOpen(true);
+                })
+        } catch (error) {
+            console.log(error)
+        }
+    }
 
     useEffect(() => {
         if (!id) {
@@ -30,7 +74,9 @@ export default function UserDetailPage() {
         apiService.get<ResponseGen>(`usuarios/ById?idUsuario=${encodeURIComponent(id)}`)
             .then((data) => {
                 if (data.exito) {
-                    setUsuario(data.datos as UsuarioDTO);
+                    const usuarioObtenido = data.datos as UsuarioDTO;
+                    setUsuario(usuarioObtenido);
+                    documentoPorUsuario(String(usuarioObtenido.id_usuario))
                     setPopupOpen(false);
                 } else {
                     setPopupMessage(data.mensaje);
@@ -100,7 +146,7 @@ export default function UserDetailPage() {
 
                     <div>
                         <h2>Documentos adjuntos al usuario</h2>
-                        <Table striped bordered hover responsive>
+                        {/* <Table striped bordered hover responsive>
                             <thead>
                                 <tr>
                                     <th>Nombre</th>
@@ -121,11 +167,51 @@ export default function UserDetailPage() {
                                                     <ButtonComponent
                                                         color="primary"
                                                         page="documents"
-                                                        text="Habilitar"
+                                                        text={documentosExitosos[d.id_usuario_documento] ? "Habilitado" : "Habilitar"}
                                                         id={d.id_usuario_documento}
                                                         navigation="enable"
                                                         key={d.id_usuario_documento}
-                                                        onClick={null}
+                                                        onClick={() => enable(d.id_usuario_documento)}
+                                                        isNavigate={false}
+                                                    />
+                                                </td>
+                                            </tr>
+
+                                        )
+                                    )
+                                }
+                            </tbody>
+                        </Table> */}
+
+                        <Table striped bordered hover responsive>
+                            <thead>
+                                <tr>
+                                    <th>Nombre</th>
+                                    <th>Número</th>
+                                    <th>Fecha Vencimiento</th>
+                                    <th>Estado</th>
+                                    <th>Habilitar</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {
+                                    documentos?.map(
+                                        (d, i) => (
+                                            <tr key={d.fk_usuario}>
+                                                <td>{d.tipo_documento?.nombre}</td>
+                                                <td>{d.numero_documento}</td>
+                                                <td>{d.fecha_vencimiento}</td>
+                                                <td>{d.estado?.nombre}</td>
+                                                <td>
+                                                    <ButtonComponent
+                                                        color="primary"
+                                                        page="documents"
+                                                        text="✅ | ❌"
+                                                        id={d.id_usuario_documento}
+                                                        navigation="enable"
+                                                        key={d.id_usuario_documento}
+                                                        onClick={() => enable(d.id_usuario_documento)}
+                                                        isNavigate={false}
                                                     />
                                                 </td>
                                             </tr>
@@ -135,6 +221,8 @@ export default function UserDetailPage() {
                                 }
                             </tbody>
                         </Table>
+
+
                     </div>
                 </Form>
             )}

@@ -187,10 +187,11 @@ export default function UsersMainPage() {
                                     <ButtonComponent
                                         id={user.id_usuario}
                                         page="documents"
-                                        text="Nuevo Documento"
+                                        text="Nuevo"
                                         navigation="new"
                                         color="primary"
                                         key={user.id_usuario}
+                                        isNavigate={true}
 
                                     />
                                 </td>
@@ -198,10 +199,11 @@ export default function UsersMainPage() {
                                     <ButtonComponent
                                         id={user.id_usuario}
                                         page="usuarios"
-                                        text="Ver detalle"
+                                        text="Detalle"
                                         navigation="details"
                                         color="secondary"
                                         key={user.id_usuario}
+                                        isNavigate={true}
                                     />
                                 </td>
 

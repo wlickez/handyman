@@ -38,8 +38,8 @@ class ApiFetchService {
       headers: this.getHeaders(),
       body: JSON.stringify(body),
     });
-
-    return (await response.json()) as T;
+    const res = await response.json();
+    return res as T;
   }
 
   private getHeaders(): HeadersInit {

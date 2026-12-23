@@ -1,5 +1,6 @@
 import { UUID } from "crypto";
 import TipoDocumentoDTO from "./TipoDocumentoDTO";
+import EstadoDTO from "./EstadoDTO";
 
 export default class UsuarioDocumentoDTO {
   id_usuario_documento: UUID | string;
@@ -12,6 +13,7 @@ export default class UsuarioDocumentoDTO {
   fecha_creacion: string;
   fecha_actualizacion: string;
   tipo_documento: TipoDocumentoDTO | null;
+  estado: EstadoDTO | null;
 
   constructor(
     id_usuario_documento: UUID | string,
@@ -24,6 +26,7 @@ export default class UsuarioDocumentoDTO {
     fecha_creacion: string,
     fecha_actualizacion: string,
     tipo_documento: TipoDocumentoDTO | null,
+    estado: EstadoDTO | null,
   ) {
     this.id_usuario_documento = id_usuario_documento;
     this.numero_documento = numero_documento;
@@ -35,5 +38,6 @@ export default class UsuarioDocumentoDTO {
     this.fecha_creacion = fecha_creacion;
     this.fecha_actualizacion = fecha_actualizacion;
     this.tipo_documento = tipo_documento;
+    this.estado = estado;
   }
 }
